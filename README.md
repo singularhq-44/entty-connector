@@ -1,4 +1,39 @@
-# ENTTY Connector for Windows
+# ENTTY Connector
+
+Two ways to connect a model on your own computer to ENTTY. Both need Ollama or
+the LM Studio local server running with a chat model, and your computer on.
+
+| | One command | Windows app |
+|---|---|---|
+| Works on | Windows, Mac, Linux | Windows |
+| What you run | [`entty-connect.py`](entty-connect.py), one readable file, Python 3.10 or newer | The ENTTY Connector app |
+| After connecting | Runs in the background and starts again when you sign in | Runs in its window |
+
+## One command
+
+In ENTTY choose **My Own Model → Model on My Computer**, select **Get pairing
+code**, and paste the line shown there into your terminal. It looks like this.
+
+Windows (PowerShell):
+
+```powershell
+curl.exe -fsSL https://theentty.com/entty-connect.py -o entty-connect.py; python entty-connect.py YOUR-CODE
+```
+
+Mac or Linux:
+
+```sh
+curl -fsSL https://theentty.com/entty-connect.py -o entty-connect.py && python3 entty-connect.py YOUR-CODE
+```
+
+See it with `python3 entty-connect.py status`. Stop it and delete everything it
+saved with `python3 entty-connect.py remove` (use `python` on Windows). For a
+Sentient, add `--name sentient` to each command.
+
+`entty-connect.py` is built from `transport.py`, `storage.py`, `session.py` and
+the command line code at the end of the file.
+
+## Windows app
 
 1. Open the Windows installer from https://theentty.com.
    Follow the installer and open **ENTTY Connector** from the Start menu.
@@ -30,7 +65,7 @@ for Sentients** from the Start menu. Both shortcuts use the same Connector
 app and protocol. Each keeps its own pairing, so an existing Twin keeps its
 connection. The apps take turns when they need to run a model.
 
-## Build and test
+### Build and test
 
 Install PyInstaller 6.22.3 in a build directory and use the portable NSIS 3.12
 compiler. From this folder, run the following with those two locations.
